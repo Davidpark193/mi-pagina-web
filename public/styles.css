@@ -72,10 +72,6 @@ select:focus, .task-search-input:focus, .lugar:focus { border-color: var(--blue)
 .task-option:hover { background: #eff6ff; color: var(--blue-dark); }
 .task-option.recomendada { background: #fffbeb; margin-bottom: 2px; }
 .task-option.custom { font-style: italic; color: var(--muted); }
-.recomendados { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.rec-titulo { width: 100%; font-size: .72rem; font-weight: 700; color: var(--amber); }
-.chip { padding: 6px 12px; font-size: .78rem; font-weight: 600; text-align: left; background: #fffbeb; color: #92400e; border-color: #fde68a; border-radius: 999px; }
-.chip:hover { background: #fef3c7; }
 
 .total-row { background: var(--ink); color: #fff; padding: 20px; border-radius: 0 0 18px 18px; }
 .total-content { display: flex; justify-content: center; align-items: baseline; gap: 16px; }
@@ -104,7 +100,7 @@ select:focus, .task-search-input:focus, .lugar:focus { border-color: var(--blue)
 
 /* Imagen exportada */
 #capture.export-mode { box-shadow: none; border-radius: 0; background: #fff; }
-.export-mode .loc-btn, .export-mode select, .export-mode .task-search-input, .export-mode .btn-localidad, .export-mode .recomendados { display: none !important; }
+.export-mode .loc-btn, .export-mode select, .export-mode .task-search-input, .export-mode .btn-localidad { display: none !important; }
 .export-mode .editable:empty::before { content: ""; }
 .export-mode #tabla th { background: var(--ink); color: #fff; }
 
@@ -139,7 +135,6 @@ select:focus, .task-search-input:focus, .lugar:focus { border-color: var(--blue)
   select, .task-search-input, .lugar { min-height: 48px; }
   .loc-btn { width: 48px; height: 48px; }
   .btn-localidad { width: 100%; min-height: 42px; background: #eff6ff; }
-  .chip { min-height: 36px; }
   .total-row { margin-top: 14px; border-radius: 16px; }
 
   .modal-overlay { padding: 8px; align-items: flex-end; }

@@ -267,7 +267,6 @@ function crearFila(fecha) {
                onchange="recordarTarea(this.value)">
         <div class="task-options" style="display:none;"></div>
       </div>
-      <div class="recomendados"></div>
     </td>
     <td data-label="Time" contenteditable="true" class="editable hora-texto" data-placeholder="7:00am - 3:30pm" oninput="cambiarHora(this)"></td>
     <td data-label="Hours" contenteditable="true" class="horas" inputmode="decimal" oninput="marcarManual(this)">0.0</td>
@@ -301,7 +300,6 @@ function generarSemana() {
   const total = document.getElementById("total");
   total.setAttribute("data-total", "0.0");
   total.innerText = "0.0";
-  actualizarRecomendados();
 }
 
 // Botón para resetear a la semana actual
@@ -358,42 +356,36 @@ function recordarTarea(texto) {
   if (!t) return;
   historialTareas = [t, ...historialTareas.filter(x => x.toLowerCase() !== t.toLowerCase())].slice(0, 30);
   localStorage.setItem("historialTareas", JSON.stringify(historialTareas));
-  actualizarRecomendados();
 }
 
-function tareasRecomendadas(input) {
-  const actual = input.value.trim().toLowerCase();
-  const arriba = [];
-  for (const otro of document.querySelectorAll("#body .task-search-input")) {
-    if (otro === input) break;
-    if (otro.value.trim()) arriba.unshift(otro.value.trim());
+let tareasDeSemanas = []; // tareas de las semanas guardadas
+
+async function cargarUsoTareas() {
+  try {
+    const semanas = await (await fetch('/api/semanas')).json();
+    const detalles = await Promise.all(semanas.slice(0, 20).map(async s => {
+      const data = await (await fetch(`/api/semanas/${s.id}`)).json();
+      return data.rows || data;
+    }));
+    tareasDeSemanas = detalles.flat().map(r => (r.task || "").trim()).filter(Boolean);
+  } catch (e) {
+    console.warn("No se pudieron leer las tareas guardadas", e);
   }
-  const vistas = new Set([actual]);
-  return [...arriba, ...historialTareas, ...listaTareas].filter(t => {
-    const k = t.toLowerCase();
-    if (vistas.has(k)) return false;
-    vistas.add(k);
-    return true;
-  }).slice(0, 3);
 }
 
-function actualizarRecomendados() {
-  document.querySelectorAll("#body tr").forEach(tr => {
-    const input = tr.querySelector(".task-search-input");
-    const caja = tr.querySelector(".recomendados");
-    caja.innerHTML = "";
-    const lista = tareasRecomendadas(input);
-    if (!lista.length) return;
-    caja.innerHTML = '<span class="rec-titulo">⭐ Recomendado:</span>';
-    lista.forEach(tarea => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip";
-      b.textContent = tarea;
-      b.onclick = () => seleccionarTarea(input, tarea, false);
-      caja.appendChild(b);
-    });
-  });
+// Ordena: primero las más usadas; luego las recientes y la lista general
+function tareasPorUso(inputActual) {
+  const enPantalla = [...document.querySelectorAll("#body .task-search-input")]
+    .filter(i => i !== inputActual).map(i => i.value.trim()).filter(Boolean);
+  const tareas = new Map();
+  const agregar = (t, veces) => {
+    const k = t.toLowerCase();
+    if (!tareas.has(k)) tareas.set(k, { texto: t, veces: 0 });
+    tareas.get(k).veces += veces;
+  };
+  [...tareasDeSemanas, ...enPantalla].forEach(t => agregar(t, 1));
+  [...historialTareas, ...listaTareas].forEach(t => agregar(t, 0));
+  return [...tareas.values()].sort((a, b) => b.veces - a.veces).map(x => x.texto);
 }
 
 function crearOpcion(input, texto, etiqueta, clase = "") {
@@ -409,8 +401,8 @@ function pintarOpciones(input, filtro) {
   const optionsDiv = input.parentElement.querySelector('.task-options');
   optionsDiv.innerHTML = '';
   const coincide = t => t.toLowerCase().includes(filtro.toLowerCase());
-  // Solo tres sugerencias: primero las usadas antes
-  const opciones = [...new Set([...historialTareas, ...listaTareas])].filter(coincide).slice(0, 3);
+  // Solo tres sugerencias: primero las más usadas
+  const opciones = tareasPorUso(input).filter(coincide).slice(0, 3);
   opciones.forEach(t => optionsDiv.appendChild(crearOpcion(input, t, t)));
   if (!opciones.length && filtro) {
     optionsDiv.appendChild(crearOpcion(input, filtro, `Usar: "${filtro}"`, "custom"));
@@ -428,15 +420,13 @@ function filtrarOpciones(input) {
   pintarOpciones(input, input.value.trim());
 }
 
-function seleccionarTarea(input, texto, enfocarHora = true) {
+function seleccionarTarea(input, texto) {
   input.value = texto;
   cerrarTodosLosDropdowns();
   recordarTarea(texto);
   guardarLocal();
-  if (enfocarHora) {
-    const timeCell = input.closest('tr').cells[3];
-    setTimeout(() => timeCell.focus(), 50);
-  }
+  const timeCell = input.closest('tr').cells[3];
+  setTimeout(() => timeCell.focus(), 50);
 }
 
 document.addEventListener("click", e => {
@@ -578,6 +568,7 @@ async function guardarSemana() {
     }
 
     rows.forEach(r => recordarTarea(r.task));
+    cargarUsoTareas();
 
     if (editando) {
       alert("✅ Cambios guardados" + aviso);
@@ -639,7 +630,6 @@ async function editarSemana(id) {
     calcularHoras(false);
 
     document.getElementById("month").value = month;
-    actualizarRecomendados();
     mostrarModoEdicion(true, month);
     cerrarModalDetalle();
     cerrarModal();
@@ -663,7 +653,6 @@ function salirDeEdicion() {
   semanaBase = new Date();
   generarSemana();
   cargarLocal();
-  actualizarRecomendados();
 }
 
 function cancelarEdicion() {
@@ -846,6 +835,7 @@ async function eliminarSemana(id) {
   if (!confirm("¿Estás seguro de que quieres eliminar esta semana?\nEsta acción no se puede deshacer.")) return;
   try {
     await fetch(`/api/semanas/${id}`, { method: 'DELETE' });
+    cargarUsoTareas();
     alert("✅ Semana eliminada correctamente");
     verSemanasGuardadas();
   } catch (error) {
@@ -984,6 +974,6 @@ document.addEventListener('keydown', function(e) {
 window.onload = () => {
   generarSemana();
   cargarLocal();
-  actualizarRecomendados();
   activarAutoGuardado();
+  cargarUsoTareas();
 };
