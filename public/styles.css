@@ -439,96 +439,10 @@ select {
 }
 
 /* ================= TABLA IGUAL EN MÓVIL ================= */
-<<<<<<< HEAD
 
 
 /* ================= HEADER MOBILE FIX ================= */
 
-=======
-@media (max-width: 768px) {
-
-  table {
-    display: block;
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-
-  thead, tbody, tr {
-    display: table;
-    width: 100%;
-    table-layout: auto;
-  }
-
-  th, td {
-    white-space: nowrap;
-  }
-
-  /* Ajustes de tamaño */
-  th, td {
-    font-size: 0.85rem;
-    padding: 10px;
-  }
-
-  /* Inputs más cómodos */
-  .task-search-input {
-    min-width: 200px;
-  }
-
-  select {
-    min-width: 180px;
-  }
-
-  .editable {
-    min-width: 150px;
-  }
-
-  .horas {
-    min-width: 70px;
-    text-align: center;
-  }
-}
-
-/* ================= HEADER MOBILE FIX ================= */
-@media (max-width: 768px) {
-
-  .header {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 15px;
-    gap: 10px;
-  }
-
-  .header h1 {
-    font-size: 1.3rem;
-    line-height: 1.3;
-  }
-
-  /* BOTONES EN FILA SCROLLABLE */
-  .header-actions {
-    display: flex;
-    gap: 10px;
-    width: 100%;
-    overflow-x: auto;
-    padding-bottom: 5px;
-  }
-
-  .header-actions button {
-    flex: 0 0 auto;
-    padding: 10px 14px;
-    font-size: 0.85rem;
-    border-radius: 10px;
-    white-space: nowrap;
-  }
-
-  /* Quitar tamaño gigante */
-  .btn-primary,
-  .btn-success,
-  .btn-view {
-    transform: none !important;
-  }
-
-}
->>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
 
 /* ====================== ESTILOS PARA EXPORTACIÓN ====================== */
 
@@ -651,18 +565,7 @@ select {
 .detalle-table td:nth-child(5) { width: 11%; }   /* Hours */
 
 /* Responsive para móviles */
-<<<<<<< HEAD
 
-=======
-@media (max-width: 768px) {
-    .detalle-table {
-        font-size: 13.5px;
-    }
-    .detalle-table th, .detalle-table td {
-        padding: 10px 6px;
-    }
-}
->>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
 
 .btn-reset {
     background: #64748b;
@@ -680,19 +583,7 @@ select {
 }
 
 /* Responsive */
-<<<<<<< HEAD
 
-=======
-@media (max-width: 768px) {
-    .header-actions {
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-    .btn-reset {
-        margin-left: 0;
-    }
-}
->>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
 
 /* TOTAL EN MODAL */
 .total-row-modal {
@@ -761,63 +652,7 @@ select {
 
 
 /* ================= FIX FINAL MOBILE (NO ROMPER UI) ================= */
-<<<<<<< HEAD
 
-=======
-@media (max-width: 768px) {
-
-  /* 🔥 SCROLL HORIZONTAL tipo PC */
-  .container {
-    overflow-x: auto;
-  }
-
-  table {
-    min-width: 1000px;
-  }
-
-  /* 🔥 PLACE + BOTON 📍 */
-  .place-box {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .place-box select {
-    flex: 1;
-    min-width: 180px;
-  }
-
-  .loc-btn {
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-  }
-
-  /* 🔥 INPUT TAREAS (NO CORTAR TEXTO) */
-  .task-search-input {
-    min-width: 220px;
-    min-height: 60px;
-    white-space: normal;
-    word-break: break-word;
-    line-height: 1.4;
-  }
-
-  /* 🔥 CELDAS EDITABLES */
-  .editable {
-    min-width: 160px;
-    white-space: normal;
-    word-break: break-word;
-  }
-
-  /* 🔥 COLUMNA HORAS */
-  .horas {
-    min-width: 80px;
-    text-align: center;
-  }
-
-}
->>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
 
 .table-wrapper {
   width: 100%;
@@ -885,26 +720,7 @@ td .editable {
   word-break: break-word;
 }
 
-<<<<<<< HEAD
 
-=======
-@media (max-width: 768px) {
-  .card-main {
-    min-width: 1050px;
-  }
-
-  .bottom-actions {
-    justify-content: flex-start;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-  }
-
-  .bottom-actions button {
-    flex: 0 0 auto;
-    white-space: nowrap;
-  }
-}
->>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
 
 /* ==================== BUSCADOR DE TAREAS ==================== */
 .task-search-container {
@@ -970,7 +786,6 @@ td .editable {
 .task-option.custom {
   font-style: italic;
   color: #64748b;
-<<<<<<< HEAD
 }
 /* ====================== NUEVOS ELEMENTOS ====================== */
 [hidden] { display: none !important; }
@@ -1040,6 +855,4 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   .actions { display: grid; grid-template-columns: repeat(3, 1fr); }
   .actions button { padding: 10px 4px; }
   .detalle-table { min-width: 620px; font-size: 13px; }
-=======
->>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
 }
