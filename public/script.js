@@ -123,7 +123,7 @@ function guardarLocal() {
   if (cargandoLocal || editandoId !== null) return;
 
   const data = {
-    version: 2,
+    version: 3,
     semanaBase: semanaBase.toISOString(),
     month: document.getElementById("month")?.value || "",
     total: document.getElementById("total")?.getAttribute("data-total") || document.getElementById("total")?.innerText || "0.0",
@@ -171,8 +171,8 @@ function cargarLocal() {
       if (tr.cells[0]) tr.cells[0].innerText = row.date || "";
 
       const select = tr.querySelector("select");
-      // Los borradores antiguos traían la primera casa puesta por defecto: se limpia
-      const porDefecto = !data.version && row.placeSelect === casasBase[0] && !row.task && !row.time;
+      // Borradores antiguos: traían la primera casa puesta por defecto, se limpia una vez
+      const porDefecto = data.version !== 3 && row.placeSelect === casasBase[0];
       if (select && !porDefecto) llenarSelect(select, row.placeSelect || "");
 
       const placeEditable = tr.cells[1]?.querySelector(".editable");
@@ -204,6 +204,8 @@ function cargarLocal() {
     }
 
     calcularHoras(false);
+    cargandoLocal = false;
+    guardarLocal(); // deja el borrador ya limpio
   } catch (error) {
     console.error("Error cargando guardado local:", error);
   } finally {
@@ -367,7 +369,7 @@ function tareasRecomendadas(input) {
     if (otro.value.trim()) arriba.unshift(otro.value.trim());
   }
   const vistas = new Set([actual]);
-  return [...arriba, ...historialTareas].filter(t => {
+  return [...arriba, ...historialTareas, ...listaTareas].filter(t => {
     const k = t.toLowerCase();
     if (vistas.has(k)) return false;
     vistas.add(k);
@@ -407,11 +409,10 @@ function pintarOpciones(input, filtro) {
   const optionsDiv = input.parentElement.querySelector('.task-options');
   optionsDiv.innerHTML = '';
   const coincide = t => t.toLowerCase().includes(filtro.toLowerCase());
-  const recientes = historialTareas.filter(coincide).slice(0, 5);
-  recientes.forEach(t => optionsDiv.appendChild(crearOpcion(input, t, "⭐ " + t, "recomendada")));
-  const resto = listaTareas.filter(t => coincide(t) && !recientes.includes(t));
-  resto.forEach(t => optionsDiv.appendChild(crearOpcion(input, t, t)));
-  if (!recientes.length && !resto.length && filtro) {
+  // Solo tres sugerencias: primero las usadas antes
+  const opciones = [...new Set([...historialTareas, ...listaTareas])].filter(coincide).slice(0, 3);
+  opciones.forEach(t => optionsDiv.appendChild(crearOpcion(input, t, t)));
+  if (!opciones.length && filtro) {
     optionsDiv.appendChild(crearOpcion(input, filtro, `Usar: "${filtro}"`, "custom"));
   }
   optionsDiv.style.display = 'block';
