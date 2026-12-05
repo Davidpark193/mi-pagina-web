@@ -401,13 +401,23 @@ function pintarOpciones(input, filtro) {
   const optionsDiv = input.parentElement.querySelector('.task-options');
   optionsDiv.innerHTML = '';
   const coincide = t => t.toLowerCase().includes(filtro.toLowerCase());
-  // Solo tres sugerencias: primero las más usadas
-  const opciones = tareasPorUso(input).filter(coincide).slice(0, 3);
-  opciones.forEach(t => optionsDiv.appendChild(crearOpcion(input, t, t)));
-  if (!opciones.length && filtro) {
+  // Arriba las 3 más usadas con estrella; debajo, toda la lista de actividades
+  const ordenadas = tareasPorUso(input);
+  const top = ordenadas.slice(0, 3);
+  const enTop = new Set(top.map(t => t.toLowerCase()));
+  const propias = [...tareasDeSemanas, ...historialTareas];
+  const resto = [...new Map([...listaTareas, ...propias].map(t => [t.toLowerCase(), t])).values()]
+    .filter(t => !enTop.has(t.toLowerCase()));
+
+  const recomendadas = top.filter(coincide);
+  const demas = resto.filter(coincide);
+  recomendadas.forEach(t => optionsDiv.appendChild(crearOpcion(input, t, `⭐ ${t} · Recomendado`, "recomendada")));
+  demas.forEach(t => optionsDiv.appendChild(crearOpcion(input, t, t)));
+  if (!recomendadas.length && !demas.length && filtro) {
     optionsDiv.appendChild(crearOpcion(input, filtro, `Usar: "${filtro}"`, "custom"));
   }
   optionsDiv.style.display = 'block';
+  optionsDiv.scrollTop = 0;
   dropdownAbierto = optionsDiv;
 }
 
