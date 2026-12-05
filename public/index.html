@@ -2,7 +2,11 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+<<<<<<< HEAD
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+=======
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
   <title>Payroll • Weekly Time Sheet</title>
   <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
   <link rel="stylesheet" href="styles.css">
@@ -13,16 +17,34 @@
     <div class="header-left">
       <h1>Payroll <span class="dot">•</span> Weekly Time Sheet</h1>
     </div>
+<<<<<<< HEAD
 
     <div class="header-actions">
       <button id="btn-reset" onclick="resetearSemanaActual()" class="btn-secondary">🔄 Semana Actual</button>
       <button onclick="verSemanasGuardadas()" class="btn-view">📋 Ver Guardadas</button>
       <button id="btn-guardar" onclick="guardarSemana()" class="btn-primary">💾 Guardar Semana</button>
       <button onclick="descargar()" class="btn-success">⬇ Exportar PNG</button>
+=======
+    
+    <div class="header-actions">
+      <button onclick="resetearSemanaActual()" class="btn btn-secondary">
+        🔄 Semana Actual
+      </button>
+      <button onclick="verSemanasGuardadas()" class="btn btn-secondary">
+        📋 Ver Guardadas
+      </button>
+      <button onclick="guardarSemana()" class="btn btn-primary">
+        💾 Guardar Semana
+      </button>
+      <button onclick="descargar()" class="btn btn-success">
+        ⬇ Exportar PNG
+      </button>
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
     </div>
   </header>
 
   <div class="container">
+<<<<<<< HEAD
     <div id="banner-edicion" class="banner-edicion" hidden>
       <span id="banner-texto"></span>
       <button onclick="cancelarEdicion()" class="btn-secondary">✕ Cancelar edición</button>
@@ -37,6 +59,18 @@
           </div>
           <div class="info-item">
             <label for="month">Period</label>
+=======
+    <div class="card-main" id="capture">
+      
+      <div class="info-bar">
+        <div class="info-group">
+          <div class="info-item">
+            <label>Employee</label>
+            <input type="text" id="employee" value="Cristian Farez" readonly>
+          </div>
+          <div class="info-item">
+            <label>Period</label>
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
             <input type="text" id="month" readonly>
           </div>
         </div>

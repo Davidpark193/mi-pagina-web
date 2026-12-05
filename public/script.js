@@ -40,6 +40,7 @@ let dropdownAbierto = null;
 let semanaBase = new Date();
 let semanasGuardadas = JSON.parse(localStorage.getItem("semanasGuardadas")) || [];
 let cargandoLocal = false;
+<<<<<<< HEAD
 let editandoId = null; // id de la semana guardada que se está editando
 
 const casasBase = [
@@ -116,14 +117,22 @@ function guardarLocalidad(btn) {
 }
 
 
+=======
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
 
 // ==================== AUTOGUARDADO LOCAL ====================
 
 function guardarLocal() {
+<<<<<<< HEAD
   if (cargandoLocal || editandoId !== null) return;
 
   const data = {
     version: 2,
+=======
+  if (cargandoLocal) return;
+
+  const data = {
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
     semanaBase: semanaBase.toISOString(),
     month: document.getElementById("month")?.value || "",
     total: document.getElementById("total")?.getAttribute("data-total") || document.getElementById("total")?.innerText || "0.0",
@@ -171,9 +180,13 @@ function cargarLocal() {
       if (tr.cells[0]) tr.cells[0].innerText = row.date || "";
 
       const select = tr.querySelector("select");
+<<<<<<< HEAD
       // Los borradores antiguos traían la primera casa puesta por defecto: se limpia
       const porDefecto = !data.version && row.placeSelect === casasBase[0] && !row.task && !row.time;
       if (select && !porDefecto) llenarSelect(select, row.placeSelect || "");
+=======
+      if (select && row.placeSelect) select.value = row.placeSelect;
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
 
       const placeEditable = tr.cells[1]?.querySelector(".editable");
       if (placeEditable) placeEditable.innerText = row.placeText || "";
@@ -245,6 +258,7 @@ function actualizarMes(lunes) {
   document.getElementById("month").value = resultado;
 }
 
+<<<<<<< HEAD
 // ==================== GENERAR SEMANA ====================
 function crearFila(fecha) {
   const row = document.createElement('tr');
@@ -281,18 +295,32 @@ function crearFila(fecha) {
 
 function generarSemana() {
   document.getElementById("body").innerHTML = "";
+=======
+// ==================== FUNCIÓN ACTUALIZADA CON TODAS LAS CASAS ====================
+function generarSemana() {
+  const body = document.getElementById("body");
+  body.innerHTML = "";
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
 
   // === FORZAR INICIO DE SEMANA EN LUNES ===
   let lunes = new Date(semanaBase);
   lunes.setHours(0, 0, 0, 0);
+<<<<<<< HEAD
   const dia = lunes.getDay();
   lunes.setDate(lunes.getDate() - dia + (dia === 0 ? -6 : 1));
+=======
+
+  const dia = lunes.getDay();
+  const diff = lunes.getDate() - dia + (dia === 0 ? -6 : 1);
+  lunes.setDate(diff);
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
 
   actualizarMes(lunes);
 
   for (let i = 0; i < 7; i++) {
     let d = new Date(lunes);
     d.setDate(lunes.getDate() + i);
+<<<<<<< HEAD
     crearFila(fechaUSA(d));
   }
 
@@ -300,6 +328,58 @@ function generarSemana() {
   total.setAttribute("data-total", "0.0");
   total.innerText = "0.0";
   actualizarRecomendados();
+=======
+
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td class="date-cell" contenteditable="true">${fechaUSA(d)}</td>
+      <td>
+        <div class="place-box">
+          <select>
+            <option>HOUSE 34 Seaview Montauk</option>
+            <option>HOUSE 34 Seaside Montauk</option>
+            <option>HOUSE 73 Seaview Montauk</option>
+            <option>HOUSE 69 Kettle Hole Rd Montauk</option>
+            <option>HOUSE 19 Roberson Blv Sag Harbor</option>
+            <option>HOUSE 35 Old Mtk Hwy Amagansett</option>
+            <option>HOUSE 200 Bluff Rd Amagansett</option>
+            <option>HOUSE 35 Mc Elnea St East Hampton</option>
+            <option>HOUSE 16 Sanger Pl Montauk</option>
+            <option>HOUSE 124 Old West Lake Montauk</option>
+            <option>HOUSE 142 Bull Path East Hampton</option>
+            <option>HOUSE 41 Montauk Ave Sag Harbor</option>
+            <option>HOUSE 23 Roberson Blv Sag Harbor</option>
+            <option>HOUSE 34 High St</option>
+            <option>HOUSE 34 Montauk</option>
+            <option>HOUSE 69 Montauk</option>
+            <option>Other Location</option>
+          </select>
+          <button class="loc-btn" onclick="obtenerDireccion(this)" title="Get current location">📍</button>
+        </div>
+        <div contenteditable="true" class="editable"></div>
+      </td>
+      <td>
+        <div class="task-search-container">
+          <input type="text" class="task-search-input" placeholder="Buscar o escribir tarea..." 
+                 onfocus="mostrarOpciones(this)" oninput="filtrarOpciones(this); limpiarHorasAlEscribir(this)">
+          <div class="task-options" style="display:none;"></div>
+        </div>
+      </td>
+      <td contenteditable="true" class="editable" oninput="calcularHoras()"></td>
+      <td contenteditable="true" class="horas" oninput="marcarManual(this)">0.0</td>
+    `;
+    body.appendChild(row);
+
+    const input = row.querySelector('.task-search-input');
+    input.addEventListener('blur', () => {
+      setTimeout(() => {
+        if (document.activeElement.closest('.task-search-container') === null) {
+          cerrarTodosLosDropdowns();
+        }
+      }, 150);
+    });
+  }
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
 }
 
 // Botón para resetear a la semana actual
@@ -350,6 +430,7 @@ function cerrarTodosLosDropdowns() {
   dropdownAbierto = null;
 }
 
+<<<<<<< HEAD
 // Tareas usadas antes (las más recientes primero)
 function recordarTarea(texto) {
   const t = (texto || "").trim();
@@ -455,6 +536,83 @@ function cambiarHora(td) {
   calcularHoras();
 }
 
+=======
+function mostrarOpciones(input) {
+  const container = input.parentElement;
+  const optionsDiv = container.querySelector('.task-options');
+
+  cerrarTodosLosDropdowns();
+  dropdownAbierto = optionsDiv;
+
+  optionsDiv.innerHTML = '';
+  optionsDiv.style.display = 'block';
+
+  listaTareas.forEach(tarea => {
+    const div = document.createElement('div');
+    div.className = 'task-option';
+    div.textContent = tarea;
+    div.onclick = () => seleccionarTarea(input, tarea);
+    optionsDiv.appendChild(div);
+  });
+}
+
+function filtrarOpciones(input) {
+  const container = input.parentElement;
+  const optionsDiv = container.querySelector('.task-options');
+  const filtro = input.value.toLowerCase().trim();
+
+  optionsDiv.innerHTML = '';
+
+  const filtradas = listaTareas.filter(tarea => tarea.toLowerCase().includes(filtro));
+
+  if (filtradas.length > 0) {
+    filtradas.forEach(tarea => {
+      const div = document.createElement('div');
+      div.className = 'task-option';
+      div.textContent = tarea;
+      div.onclick = () => seleccionarTarea(input, tarea);
+      optionsDiv.appendChild(div);
+    });
+  } else if (filtro !== '') {
+    const customDiv = document.createElement('div');
+    customDiv.className = 'task-option custom';
+    customDiv.textContent = `Usar: "${filtro}"`;
+    customDiv.onclick = () => seleccionarTarea(input, filtro);
+    optionsDiv.appendChild(customDiv);
+  }
+
+  optionsDiv.style.display = 'block';
+}
+
+function seleccionarTarea(input, texto) {
+  input.value = texto;
+  const optionsDiv = input.parentElement.querySelector('.task-options');
+  optionsDiv.style.display = 'none';
+  dropdownAbierto = null;
+
+  const row = input.closest('tr');
+  const horasCell = row.querySelector(".horas");
+  if (horasCell && horasCell.dataset.manual !== "true") {
+    horasCell.innerText = "0.0";
+    delete horasCell.dataset.manual;
+  }
+
+  guardarLocal();
+
+  const timeCell = row.cells[3];
+  setTimeout(() => timeCell.focus(), 50);
+}
+
+function limpiarHorasAlEscribir(input) {
+  const row = input.closest('tr');
+  const horasCell = row.querySelector(".horas");
+  if (horasCell && horasCell.dataset.manual !== "true") {
+    horasCell.innerText = "0.0";
+  }
+  guardarLocal();
+}
+
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
 function marcarManual(td) {
   td.dataset.manual = "true";
   guardarLocal();
@@ -521,6 +679,7 @@ function convertir(hora) {
 }
 
 // ==================== GUARDAR SEMANA ====================
+<<<<<<< HEAD
 function lugarDeFila(tr) {
   return tr.querySelector(".lugar").innerText.trim() || tr.querySelector("select").value;
 }
@@ -583,15 +742,56 @@ async function guardarSemana() {
       salirDeEdicion();
       verSemanasGuardadas();
     } else {
+=======
+async function guardarSemana() {
+  if (!confirm("¿Guardar esta semana y pasar a la siguiente?")) return;
+
+  const month = document.getElementById("month").value;
+  const rows = [];
+
+  document.querySelectorAll("#body tr").forEach(tr => {
+    const date = tr.cells[0].innerText.trim();
+    const placeSelect = tr.querySelector("select");
+    const placeEditable = tr.querySelector(".editable");
+    const place = (placeEditable && placeEditable.innerText.trim()) || (placeSelect ? placeSelect.value : "");
+
+    const taskInput = tr.querySelector('.task-search-input');
+    const task = taskInput ? taskInput.value.trim() : "";
+
+    const time = tr.cells[3].innerText.trim();
+    const hours = parseFloat(tr.querySelector(".horas").innerText) || 0;
+
+    rows.push({ date, place, task, time, hours });
+  });
+
+  const total_hours = parseFloat(document.getElementById("total").getAttribute("data-total")) || 0;
+
+  try {
+    const response = await fetch('/api/semanas', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ month, rows, total_hours })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
       alert("✅ Semana guardada correctamente en la base de datos");
       limpiarGuardadoLocal();
       semanaBase.setDate(semanaBase.getDate() + 7);
       generarSemana();
       guardarLocal();
+<<<<<<< HEAD
+=======
+    } else {
+      alert("Error al guardar: " + (data.message || "Desconocido"));
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
     }
   } catch (error) {
     console.error(error);
     alert("❌ No se pudo conectar con el servidor.\nAsegúrate de que 'node server/server.js' esté corriendo.");
+<<<<<<< HEAD
   } finally {
     boton.disabled = false;
   }
@@ -681,12 +881,23 @@ function descargar() {
     tr.dataset.lugar = lugarDeFila(tr);
     tr.dataset.tarea = tr.querySelector(".task-search-input").value.trim();
   });
+=======
+  }
+}
+
+// ==================== EXPORTAR PNG ====================
+function descargar() {
+  calcularHoras();
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
 
   const capture = document.getElementById("capture");
 
   html2canvas(capture, {
     scale: 3,
+<<<<<<< HEAD
     windowWidth: 1280, // la imagen sale igual desde el celular o la PC
+=======
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
     backgroundColor: "#ffffff",
     logging: false,
     onclone: (clonedDoc) => {
@@ -738,7 +949,13 @@ function limpiarParaExportarClonada(captureElement) {
   const rows = captureElement.querySelectorAll("#tabla tbody tr");
 
   rows.forEach(fila => {
+<<<<<<< HEAD
     let textoLugar = fila.dataset.lugar || "—";
+=======
+    const select = fila.querySelector("select");
+    const direccion = fila.querySelector(".editable");
+    let textoLugar = (direccion && direccion.innerText.trim()) || (select && select.value) || "HOUSE 34 Seaview Montauk";
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
 
     const divLugar = document.createElement("div");
     divLugar.style.fontWeight = "600";
@@ -752,7 +969,11 @@ function limpiarParaExportarClonada(captureElement) {
 
     const taskInput = fila.querySelector(".task-search-input");
     if (taskInput) {
+<<<<<<< HEAD
       let taskText = fila.dataset.tarea || "—";
+=======
+      let taskText = taskInput.value.trim() || "—";
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
       const divTask = document.createElement("div");
       divTask.style.fontWeight = "500";
       divTask.style.fontSize = "14px";
@@ -803,12 +1024,20 @@ async function verSemanasGuardadas() {
         contenido += `
           <div class="saved-week-item">
             <div>
+<<<<<<< HEAD
               <strong>${escapar(semana.month)}</strong><br>
               <small style="color:#666;">Guardado: ${escapar(semana.date_saved)}</small>
             </div>
             <div class="actions">
               <button onclick="verDetallesSemana(${semana.id})" class="btn-detalle">Ver Detalles</button>
               <button onclick="editarSemana(${semana.id})" class="btn-editar">✏️ Editar</button>
+=======
+              <strong>${semana.month}</strong><br>
+              <small style="color:#666;">Guardado: ${semana.date_saved}</small>
+            </div>
+            <div class="actions">
+              <button onclick="verDetallesSemana(${semana.id})" class="btn-detalle">Ver Detalles</button>
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
               <button onclick="eliminarSemana(${semana.id})" class="btn-eliminar">Eliminar</button>
             </div>
           </div>`;
@@ -841,7 +1070,10 @@ async function verSemanasGuardadas() {
 }
 
 async function eliminarSemana(id) {
+<<<<<<< HEAD
   if (String(id) === String(editandoId)) { alert("Primero termina o cancela la edición de esta semana."); return; }
+=======
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
   if (!confirm("¿Estás seguro de que quieres eliminar esta semana?\nEsta acción no se puede deshacer.")) return;
   try {
     await fetch(`/api/semanas/${id}`, { method: 'DELETE' });
@@ -867,10 +1099,17 @@ async function verDetallesSemana(id) {
 
       filasHTML += `
         <tr>
+<<<<<<< HEAD
           <td>${escapar(row.date || '')}</td>
           <td>${escapar(row.place || '—')}</td>
           <td>${escapar(row.task || '—')}</td>
           <td style="text-align:center;">${escapar(row.time || '—')}</td>
+=======
+          <td>${row.date || ''}</td>
+          <td>${row.place || '—'}</td>
+          <td>${row.task || '—'}</td>
+          <td style="text-align:center;">${row.time || '—'}</td>
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
           <td style="text-align:center; font-weight:700; color:#10b981;">${horas.toFixed(1)}</td>
         </tr>`;
     });
@@ -917,7 +1156,10 @@ async function verDetallesSemana(id) {
           </div>
 
           <div class="modal-footer">
+<<<<<<< HEAD
             <button onclick="editarSemana(${id})" class="btn-editar">✏️ Editar semana</button>
+=======
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
             <button onclick="descargarDetalle(${id})" class="btn-success">📥 Descargar como PNG</button>
             <button onclick="cerrarModalDetalle()" class="btn-secondary">Volver</button>
           </div>
@@ -983,6 +1225,9 @@ document.addEventListener('keydown', function(e) {
 window.onload = () => {
   generarSemana();
   cargarLocal();
+<<<<<<< HEAD
   actualizarRecomendados();
+=======
+>>>>>>> e331080cc7176f8c20bd34e3347590e1985b1a8e
   activarAutoGuardado();
 };
